@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2.5D Animated Shorts Showcase</title>
+  <meta name="description" content="Watch and download three narrated 2.5D animated Shorts plus the combined compilation on any phone." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0f1117;
+      --card: #171a24;
+      --card-elev: #1d2130;
+      --border: #2a2f40;
+      --text: #f3f4f8;
+      --muted: #a1abbf;
+      --accent: #ffd23e;
+      --accent-dark: #1a1420;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #1b2030 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 56px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 18px; }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 210, 62, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(255, 210, 62, 0.35);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: clamp(24px, 6vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+    header p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .jump-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 2px 12px;
+      margin: 0 -2px 16px;
+      background: linear-gradient(180deg, rgba(15, 17, 23, 0.96) 78%, rgba(15, 17, 23, 0));
+      backdrop-filter: blur(8px);
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .jump-nav::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .pill.primary {
+      background: var(--accent);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+    }
+    .hero, .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      scroll-margin-top: 66px;
+    }
+    .hero {
+      margin-bottom: 22px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .video-shell {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    video {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 14px;
+      display: block;
+      object-fit: cover;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .meta {
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    h2 { font-size: 22px; font-weight: 800; line-height: 1.2; margin-bottom: 8px; }
+    h3 { font-size: 18px; font-weight: 800; line-height: 1.25; margin-bottom: 6px; }
+    .desc { color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 14px;
+      text-align: center;
+    }
+    .btn.secondary {
+      background: var(--card-elev);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .cutouts-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 24px;
+    }
+    .cutouts-section h2 { font-size: 18px; margin-bottom: 4px; }
+    .cutouts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cutout-card {
+      background: var(--card-elev);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+    .cutout-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      background: repeating-conic-gradient(#262b3d 0% 25%, #1d2130 0% 50%) 50% / 14px 14px;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .cutout-thumb img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .cutout-name { font-size: 12px; font-weight: 700; color: var(--text); }
+    .cutout-link {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 210, 62, 0.35);
+      width: 100%;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+      padding: 0 8px;
+    }
+    footer a { color: var(--accent); }
+    @media (min-width: 760px) {
+      body { padding: 34px 22px 64px; }
+      .hero {
+        grid-template-columns: 340px 1fr;
+        gap: 28px;
+        padding: 24px;
+        align-items: center;
+      }
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .cutouts-grid { gap: 16px; }
+      .cutout-card { padding: 14px; }
+      .cutout-thumb { max-height: 220px; }
+      .actions { flex-direction: row; flex-wrap: wrap; }
+      .btn { width: auto; min-width: 210px; }
+      .card .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">2.5D Shorts · Narrated Mobile Showcase</div>
+      <h1>Three True Stories That Sound Made Up</h1>
+      <p>1080×1920 vertical animated Shorts with English voiceover, word-synced captions, painted 3D sets, and flat 2D characters—ready to watch or save on your phone.</p>
+    </header>
+
+    <nav class="jump-nav" aria-label="Jump to video">
+      <a class="pill primary" href="#combined">All 3 Combined</a>
+      <a class="pill" href="#emu-war">#1 Emu War</a>
+      <a class="pill" href="#matisse">#3 Matisse</a>
+      <a class="pill" href="#kettle-war">#6 Kettle War</a>
+    </nav>
+
+    <section id="combined" class="hero">
+      <div class="video-shell">
+        <video controls playsinline preload="metadata" poster="posters/all.jpg" src="all_three_shorts.mp4"></video>
+      </div>
+      <div>
+        <div class="meta">Combined Compilation · Stories #1 + #3 + #6 · 93.2 s</div>
+        <h2>All Three Shorts Put Together</h2>
+        <p class="desc">Full stitched reel combining <strong>The Great Emu War (1932)</strong>, <strong>The Upside-Down Matisse at MoMA (1961)</strong>, and <strong>The Kettle War (1784)</strong> back-to-back with English narration (<code>en-US-AndrewNeural</code>), word-by-word captions, and unified -14 LUFS loudness.</p>
+        <div class="actions">
+          <a class="btn" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/all_three_shorts.mp4" download="all_three_shorts.mp4">Download MP4 to Phone</a>
+          <a class="btn secondary" href="all_three_shorts.mp4" target="_blank" rel="noopener">Open Fullscreen Stream</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article id="emu-war" class="card">
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="posters/emus.jpg" src="emus.mp4"></video>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="meta">Example #1 · 33.7 s · 87 words</div>
+          <h3>The Great Emu War (1932)</h3>
+          <p class="desc">Australia sent Major Meredith, two soldiers, two Lewis guns, and 10,000 rounds after 20,000 farm-raiding emus—ending in a jammed gun, truck chase, and bounty coins.</p>
+          <div class="actions" style="margin-top: auto;">
+            <a class="btn" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/emus.mp4" download="emus.mp4">Download MP4 to Phone</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="matisse" class="card">
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="posters/matisse.jpg" src="matisse.mp4"></video>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="meta">Example #3 · 30.8 s · 87 words</div>
+          <h3>The Upside-Down Matisse (1961)</h3>
+          <p class="desc">Henri Matisse's <em>Le Bateau</em> hung inverted at MoMA for 47 days past 116,000 visitors—until Genevieve Habert checked the catalog and had it flipped upright.</p>
+          <div class="actions" style="margin-top: auto;">
+            <a class="btn" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/matisse.mp4" download="matisse.mp4">Download MP4 to Phone</a>
+          </div>
+        </div>
+      </article>
+
+      <article id="kettle-war" class="card">
+        <div class="video-shell">
+          <video controls playsinline preload="metadata" poster="posters/kettle.jpg" src="kettle.mp4"></video>
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column;">
+          <div class="meta">Example #6 · 28.7 s · 86 words</div>
+          <h3>The Kettle War (1784)</h3>
+          <p class="desc">On the River Scheldt, a Dutch warship fired one cannon shot at <em>Le Louis</em>—smashing a soup kettle on deck with zero sailors hurt—and won the showdown on the spot.</p>
+          <div class="actions" style="margin-top: auto;">
+            <a class="btn" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/kettle.mp4" download="kettle.mp4">Download MP4 to Phone</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="cutouts-section" aria-label="Transparent character cutouts">
+      <h2>Lead Character Cutouts (Transparent PNGs)</h2>
+      <p class="desc">Great for Shorts thumbnails or cover images.</p>
+      <div class="cutouts-grid">
+        <div class="cutout-card">
+          <div class="cutout-thumb"><img src="cutouts/major.png" alt="Major Meredith cutout" loading="lazy" /></div>
+          <div class="cutout-name">Major Meredith</div>
+          <a class="cutout-link" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/major.png" download="major.png">Save PNG</a>
+        </div>
+        <div class="cutout-card">
+          <div class="cutout-thumb"><img src="cutouts/habert.png" alt="Genevieve Habert cutout" loading="lazy" /></div>
+          <div class="cutout-name">G. Habert</div>
+          <a class="cutout-link" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/habert.png" download="habert.png">Save PNG</a>
+        </div>
+        <div class="cutout-card">
+          <div class="cutout-thumb"><img src="cutouts/cook.png" alt="Ship's Cook cutout" loading="lazy" /></div>
+          <div class="cutout-name">Ship's Cook</div>
+          <a class="cutout-link" href="https://github.com/kwekwek0427/2-5d-animated-shorts/releases/download/v1.0/cook.png" download="cook.png">Save PNG</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Built with <strong>2-5d-skill</strong> and <strong><a href="https://github.com/paullabs/historias-em-codigo" target="_blank" rel="noopener">historias em codigo by paullabs</a></strong> · <a href="LICENSE" target="_blank" rel="noopener">Engine LICENSE</a>.<br />
+      Mobile-optimized 1080×1920 H.264 streams with fast-start byte-range playback.
+    </footer>
+  </div>
+</body>
+</html>
